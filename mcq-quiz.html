@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Fundamentals MCQ Quiz</title>
+<style>
+  :root{
+    --bg:#0f1116;
+    --panel:#171a21;
+    --panel-2:#1e222b;
+    --border:#2a2f3a;
+    --border-soft:#232732;
+    --text:#e8e9ed;
+    --text-dim:#9aa0ac;
+    --accent:#5b8def;
+    --accent-dim:#2a3a5c;
+    --good:#39c07a;
+    --good-bg:#12261c;
+    --bad:#e5566d;
+    --bad-bg:#2a1418;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.5;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:32px 20px 80px;}
+
+  header{margin-bottom:28px;}
+  header h1{font-size:22px;font-weight:600;margin:0 0 6px;}
+  header p{color:var(--text-dim);font-size:14px;margin:0;}
+
+  #progress-bar{
+    position:sticky;top:0;z-index:5;
+    background:var(--bg);
+    padding:12px 0 16px;
+    margin-bottom:8px;
+  }
+  #progress-track{
+    height:6px;border-radius:4px;background:var(--panel-2);overflow:hidden;
+  }
+  #progress-fill{
+    height:100%;width:0%;background:var(--accent);transition:width .25s ease;
+  }
+  #progress-label{font-size:12px;color:var(--text-dim);margin-top:6px;text-align:right;}
+
+  .section-header{
+    font-size:13px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:var(--text-dim);
+    margin:32px 0 12px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--border-soft);
+  }
+  .section-header:first-child{margin-top:0;}
+
+  .q-card{
+    background:var(--panel);
+    border:1px solid var(--border-soft);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    margin-bottom:16px;
+  }
+  .q-index{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.04em;
+    color:var(--accent);
+    text-transform:uppercase;
+    margin-bottom:8px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .multi-badge{
+    font-size:10px;
+    font-weight:700;
+    text-transform:uppercase;
+    background:var(--accent-dim);
+    color:var(--accent);
+    padding:2px 7px;
+    border-radius:99px;
+    letter-spacing:.03em;
+  }
+  .q-text{font-size:16px;font-weight:600;margin:0 0 16px;color:var(--text);}
+
+  .options{display:flex;flex-direction:column;gap:8px;}
+  .option{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:11px 14px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    cursor:pointer;
+    background:var(--panel-2);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .option:hover{border-color:var(--accent);}
+  .option input{margin-top:3px;accent-color:var(--accent);flex-shrink:0;}
+  .option-label{font-size:14.5px;color:var(--text);}
+  .option.selected{border-color:var(--accent);background:var(--accent-dim);}
+
+  .option.correct{border-color:var(--good);background:var(--good-bg);}
+  .option.incorrect{border-color:var(--bad);background:var(--bad-bg);}
+  .tag{
+    margin-left:auto;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.03em;
+    text-transform:uppercase;
+    padding:2px 8px;
+    border-radius:99px;
+    flex-shrink:0;
+  }
+  .tag.correct{background:var(--good);color:#0b1a12;}
+  .tag.incorrect{background:var(--bad);color:#2a0d12;}
+
+  .unanswered-flag{
+    font-size:12px;
+    color:var(--bad);
+    margin-top:10px;
+    display:none;
+  }
+  .q-card.flag .unanswered-flag{display:block;}
+  .q-card.flag{border-color:var(--bad);}
+
+  #submit-row{
+    position:sticky;
+    bottom:0;
+    background:linear-gradient(to top, var(--bg) 60%, transparent);
+    padding:24px 0 8px;
+    display:flex;
+    justify-content:center;
+  }
+  button{
+    font-family:inherit;
+    font-size:15px;
+    font-weight:600;
+    padding:12px 32px;
+    border-radius:8px;
+    border:none;
+    cursor:pointer;
+    background:var(--accent);
+    color:#fff;
+  }
+  button:hover{filter:brightness(1.08);}
+  button:disabled{opacity:.5;cursor:not-allowed;}
+  button.secondary{
+    background:var(--panel-2);
+    color:var(--text);
+    border:1px solid var(--border);
+  }
+
+  #results{
+    display:none;
+    background:var(--panel);
+    border:1px solid var(--border-soft);
+    border-radius:var(--radius);
+    padding:24px;
+    margin-bottom:24px;
+    text-align:center;
+  }
+  #results .score{font-size:40px;font-weight:700;margin:6px 0;}
+  #results .score span{color:var(--text-dim);font-size:20px;font-weight:500;}
+  #results .msg{color:var(--text-dim);font-size:14px;margin-bottom:16px;}
+  #results-actions{display:flex;gap:10px;justify-content:center;}
+
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="quiz-title">IT Fundamentals MCQ Quiz</h1>
+    <p id="quiz-sub">Windows OS, Networking, ServiceNow and Microsoft Outlook / Email. Answer all questions, then submit to see your score.</p>
+  </header>
+
+  <div id="progress-bar">
+    <div id="progress-track"><div id="progress-fill"></div></div>
+    <div id="progress-label"><span id="answered-count">0</span> / <span id="total-count">0</span> answered</div>
+  </div>
+
+  <div id="results">
+    <div class="msg">Your score</div>
+    <div class="score"><span id="score-num">0</span><span> / <span id="score-total">0</span></span></div>
+    <div class="msg" id="score-percent"></div>
+    <div id="results-actions">
+      <button class="secondary" id="review-btn">Review answers</button>
+      <button id="retry-btn">Retry quiz</button>
+    </div>
+  </div>
+
+  <form id="quiz-form"></form>
+
+  <div id="submit-row">
+    <button id="submit-btn" type="submit" form="quiz-form">Submit answers</button>
+  </div>
+</div>
+
+<script>
+// ---------------------------------------------------------------
+// QUESTION BANK
+// type "single"  -> answer: index of correct option
+// type "multi"   -> answer: array of correct option indices
+// category groups questions under a section header in the UI
+// ---------------------------------------------------------------
+const QUESTION_BANK = [
+
+// ---------------- Windows OS Fundamentals ----------------
+{category:"Windows OS fundamentals", question:"The minimum Processor, RAM, Storage requirements for Windows 11 Client OS are _____, _____, _____.", options:["With 1 GHz clock speed, 4 GB, 64 GB","With 2 GHz clock speed, 2 GB, 64 GB","With 2 GHz clock speed, 4 GB, 32 GB","With 1 GHz clock speed, 1 GB, 2 GB"], type:"single", answer:0},
+{category:"Windows OS fundamentals", question:"The different installation methods used to install the OS in a Computer are _____, _____, _____, _____, _____.", options:["Out Place Upgrade, Recovery Partition, Clean Install, Image Deployment, Remote Network Installation","In Place Upgrade, Recovery Partition, Non Clean Install, Image Deployment, Remote Network Installation","In Place Upgrade, Non Recovery Partition, Clean Install, Image Deployment, Remote Network Installation","In Place Upgrade, Recovery Partition, Clean Install, Image Deployment, Remote Network Installation"], type:"single", answer:3},
+{category:"Windows OS fundamentals", question:"The installed OS in a Computer is activated using _____ and _____.", options:["Copying Existing Old Retail Activation Key, Volume Licensing Activation","Retail Activation, Volume Licensing Activation","Retail Activation, Copying Existing Old Volume Licensing Activation Key","Copying Existing Old Retail Activation Key, Copying Existing Old Volume Licensing Activation Key"], type:"single", answer:1},
+{category:"Windows OS fundamentals", question:"The kind of OS used to operate Client Computer is _____ and the kind of OS used to operate Server Computer is _____.", options:["Mobile OS, Cloud OS","Client OS, Server OS","Cloud OS, IoT OS","Server OS, Client OS"], type:"single", answer:1},
+{category:"Windows OS fundamentals", question:"A Computer which is used for regular day-to-day tasks of users, which could also be connected to network, is called as _____.", options:["Firewall","Server","Router","Client"], type:"single", answer:3},
+{category:"Windows OS fundamentals", question:"The command used to open the Local Group Policy Editor is _____.", options:["msinfo32.msc","gpedit.msc","devmgmt.msc","services.msc"], type:"single", answer:1},
+{category:"Windows OS fundamentals", question:"The command used to open the Services Windows tool is _____.", options:["msinfo32.msc","system.msc","regedit.msc","services.msc"], type:"single", answer:3},
+{category:"Windows OS fundamentals", question:"The command used to open the Computer Management Windows tool is _____.", options:["services.msc","compmgmt.msc","msinfo32.msc","devmgmt.msc"], type:"single", answer:1},
+{category:"Windows OS fundamentals", question:"To operate a Computer and its hardware, we need _____ and its types are _____, _____, _____.", options:["Software, Operating System, Firmware, Cloud","Applications, Application, Software, Cloud","Software, Operating System, Firmware, Device Driver","Software, Application, Firmware, Cloud"], type:"single", answer:2},
+{category:"Windows OS fundamentals", question:"The different boot methods used to boot the OS in a Computer are through _____, _____, _____, _____.", options:["USB Storage, ROM, PXE, Storage - HDD, SSD","USB Storage, RAM, ROM, Storage - HDD, SSD","USB Storage, RAM, ROM, Storage - HDD, SSD (variant)","USB Storage, CD ROM / DVD, PXE, Storage - HDD, SSD"], type:"single", answer:3},
+{category:"Windows OS fundamentals", question:"Operating System is the _____ Software which acts as an interface between the _____ and the _____.", options:["Application Software, User, Device Driver Software","System Software, User, Device Driver Software","System Software, User, Computer Hardware","Application Software, User, Other Application Software"], type:"single", answer:2},
+{category:"Windows OS fundamentals", question:"The different commonly used Microsoft Windows 11 editions are _____, _____, _____, _____.", options:["Windows 11 External, Windows 11 Internal, Windows 11 Education, Windows 11 Enterprise","Windows 11 Home, Windows 11 Pro, Windows 11 Education, Windows 11 Enterprise","Windows 11 Home, Windows 11 Pro, Windows 11 Education, Windows 11 Gaming","Windows 11 Home, Windows 11 Network, Windows 11 Education, Windows 11 Enterprise"], type:"single", answer:1},
+{category:"Windows OS fundamentals", question:"The different kinds of Operating System are _____, _____, _____.", options:["Mobile OS, Cloud OS, IoT OS","Server OS, Mobile OS, Cloud OS","Cloud OS, IoT OS, Network OS","Client OS, Server OS, Mobile OS"], type:"single", answer:3},
+{category:"Windows OS fundamentals", question:"The command used to open System Information Windows tool is _____.", options:["sysinfo","msinfo","msinfo32","sysinfo32"], type:"single", answer:2},
+{category:"Windows OS fundamentals", question:"The command used to open the Device Manager Windows tool is _____.", options:["msinfo32.msc","compmgmt.msc","devmgmt.msc","services.msc"], type:"single", answer:2},
+{category:"Windows OS fundamentals", question:"The _____ in Windows OS is useful to change the OS settings in a Computer.", options:["Service Console","Registry Editor","Device Manager","Control Panel"], type:"single", answer:3},
+{category:"Windows OS fundamentals", question:"The command used to open the Registry Editor Windows tool is _____.", options:["msedit","sysedit","regedit","reginfo"], type:"single", answer:2},
+{category:"Windows OS fundamentals", question:"The commonly used Windows tools to support various issues are _____, _____, _____, _____, _____, _____.", options:["System Information, Registry Updater, Service Console, System Manager, Computer Management, Group Policy Editor","Information Manager, Registry Editor, Service Console, System Manager, Computer Management, Group Policy Editor","Information Manager, Registry Updater, Service Console, System Manager, Computer Management, Group Policy Editor","System Information, Registry Editor, Service Console, Device Manager, Computer Management, Group Policy Editor"], type:"single", answer:3},
+{category:"Windows OS fundamentals", question:"A Computer which is used for administering other Computers, other devices when they are connected in a network is called as _____.", options:["Firewall","Client","Server","Switch"], type:"single", answer:2},
+{category:"Windows OS fundamentals", question:"The currently used Microsoft Windows Client OS is _____.", options:["Windows 11","Windows 10","Windows 10 Home","Windows"], type:"single", answer:0},
+
+// ---------------- Networking ----------------
+{category:"Networking", question:"The device which monitors incoming and outgoing network traffic, permits or blocks data based on a set of security rules is called as _____.", options:["Switch","Gateway","Router","Firewall"], type:"single", answer:3},
+{category:"Networking", question:"_____ is any active, _____ device connected to a network.", options:["Node, Physical","Router, Physical","Router, Virtual","Node, Virtual"], type:"single", answer:0},
+{category:"Networking", question:"_____ Authentication is used when logging in to ZScaler VPN Software in our organisation.", options:["No Factor Authentication","1FA or 1 Factor Authentication","MFA or Multi Factor Authentication","Computer Login Authentication"], type:"single", answer:2},
+{category:"Networking", question:"DNS stands for _____.", options:["Domain Name Standard","Domain Name System","Domain Number Standard","Domain Number System"], type:"single", answer:1},
+{category:"Networking", question:"User has to login to _____ software, to access Organisational resources, when user is connected _____ and is not connected to _____ network.", options:["Computer, Remotely, Office","VPN, Remotely, Office","MFA, To Office Network, Remote","Computer, To Office Network, Remote"], type:"single", answer:1},
+{category:"Networking", question:"The command used to display DNS entries stored in local cache of a computer is _____.", options:["ipconfig /dnsall","ipconfig /displaydns","ipconfig /dns","ipconfig /alldns"], type:"single", answer:1},
+{category:"Networking", question:"_____ command is used to test connectivity between two nodes on a network.", options:["ping","test","ipconfig","tracert"], type:"single", answer:0},
+{category:"Networking", question:"VPN stands for _____.", options:["Virtual Personal Network","Virtual Private Network","Very Private Network","Virtual Pinging Network"], type:"single", answer:1},
+{category:"Networking", question:"The IP Address range of Self Assigned IP Address assignment is between _____ and _____.", options:["169.0.0.1, 169.254.0.255","169.254.255.0, 169.255.254.255","169.254.0.1, 169.254.255.254","169.254.0.0, 169.254.255.255"], type:"single", answer:3},
+{category:"Networking", question:"The hardware component NIC in a computer or a device, provides _____ address to a computer or a device.", options:["TCP Address","NIC Address","IP Address","MAC Address"], type:"single", answer:3},
+{category:"Networking", question:"TCP / IP stands for _____.", options:["Transmission Control Protocol / Integrated Protocol","Test Control Protocol / Internet Protocol","Transmission Control Protocol / Internet Protocol","Test Connection Protocol / Integrated Protocol"], type:"single", answer:2},
+{category:"Networking", question:"The command to register computer name and IP address with DNS Server is _____.", options:["ipconfig /updatedns","ipconfig /registerdns","ipconfig /dnsupdate","ipconfig /dnsupdate (variant)"], type:"single", answer:1},
+{category:"Networking", question:"MAC stands for _____.", options:["Media Access Control","Media And Control","Monitoring And Control","Monitoring Access Control"], type:"single", answer:0},
+{category:"Networking", question:"Which hardware component allows a computer or device to communicate with another computer or device?", options:["Socket","Network Cable","NIC","Expansion Slot"], type:"single", answer:2},
+{category:"Networking", question:"The login details to be used for ZScaler VPN software in our organisation are _____.", options:["Microsoft 365 Login Details","No Login Details","Computer's Login Details","ZScaler's Login Details"], type:"single", answer:0},
+{category:"Networking", question:"If the IP Address of a computer or a device is 169.253.254.253, then it has _____ issue.", options:["DNS Issue","DHCP Issue","No APIPA Issue (169.253.x.x is not the APIPA range)","APIPA Issue"], type:"single", answer:2},
+{category:"Networking", question:"The node in a network which is a stopping point for data, to and from networks, is called as _____.", options:["Firewall","Switch","Gateway","VPN"], type:"single", answer:2},
+{category:"Networking", question:"The VPN Software used in our organisation is _____.", options:["ZScaler","ZedS","ZedScaler","ZeeScaler"], type:"single", answer:0},
+{category:"Networking", question:"MAC Address is assigned to _____ hardware component which is _____ in nature.", options:["NIC, Temporary","Network Port, Permanent","Network Port, Temporary","NIC, Permanent"], type:"single", answer:3},
+{category:"Networking", question:"The command used to see all the configuration details of a computer is _____.", options:["ipconfig /some","ip config / some","ip config /all","ipconfig /all"], type:"single", answer:3},
+{category:"Networking", question:"The types of arrangement of devices in a network based on range of distance are _____, _____, _____.", options:["LAN - Limited Area Network, MAN - More Area Network, WAN - Wide Access Network","LAN - Local Area Network, MAN - Metropolitan Area Network, WAN - Wide Area Network","Client - Server, Distributed Server, 3 Tier","Bus Topology, Mesh Topology, Star Topology"], type:"single", answer:1},
+{category:"Networking", question:"NAT stands for _____.", options:["Network Address Translation","Network Access Test","Network Access Translation","Network Address Test"], type:"single", answer:0},
+{category:"Networking", question:"VPN provides _____ and _____ by creating a _____ network from a _____ network.", options:["Priority, Anonymity, Private, Public","Priority, Access, Private, Public","Privacy, Access, Private, Public","Privacy, Anonymity, Private, Public"], type:"single", answer:2},
+{category:"Networking", question:"The IP Address details of a computer or a device are identified using _____ address.", options:["IPv4","TCP","Port Number","MAC"], type:"single", answer:0},
+{category:"Networking", question:"The IP Addresses to a computer could be assigned in _____ ways, which are _____, _____, _____.", options:["3, Manual IP Assignment, Dynamic IP Assignment, Self IP Assignment or APIPA","3, Manual IP Assignment, Single IP Assignment, Dynamic IP Assignment","3, Network IP Assignment, Dynamic IP Assignment, Self IP Assignment or APIPA","3, Network IP Assignment, Single IP Assignment, Self IP Assignment or APIPA"], type:"single", answer:0},
+
+// ---------------- ServiceNow ----------------
+{category:"ServiceNow", question:"What is the section called in ServiceNow from where one could navigate to create, view incidents?", options:["All Navigator Or Filter In All Navigator","Landing Page","Banner","Profile Settings"], type:"single", answer:0},
+{category:"ServiceNow", question:"Where is Approval provided for Request, RITM, SCTask?", options:["None","In Approvals Tab of each","In Group Approvals Tab of each","In Approvers Tab of each"], type:"single", answer:3},
+{category:"ServiceNow", question:"If certain issues are repeatedly received by Service Desk which have the same details to be updated every time, what option can be used?", options:["Normal Incident Form","Major Incident Form","Pre Approved Incident","Template"], type:"single", answer:3},
+{category:"ServiceNow", question:"If a Parent Incident is updated with resolution notes,", options:["Every Child Incident has to be updated with the resolution notes manually","All the Child Incidents are updated with the resolution notes automatically","Only the first Child Incident is updated with the resolution notes","None of the Child Incidents are updated with the resolution notes"], type:"single", answer:1},
+{category:"ServiceNow", question:"Standard Service Requests are", options:["None","Not defined, Not approved","Pre defined, Pre Approved","Defined each time, Approved each time"], type:"single", answer:2},
+{category:"ServiceNow", question:"For multi-user same issue calls, the first incident created that acts as a reference for all subsequent incidents is called a _____.", options:["Change Request","Reference Incident","Problem","Parent Incident"], type:"single", answer:3},
+{category:"ServiceNow", question:"Where did the developer & creator of ServiceNow work before?", options:["SalesForce, Remedy","JIRA, SalesForce","None","Peregrine, Remedy"], type:"single", answer:3},
+{category:"ServiceNow", question:"How can we view only the required incident details based on conditions in the Incidents module of ServiceNow? (Select 2 options)", options:["Using Search option","Using Condition Builder option","Using Select option","Using Filter Based On Condition option"], type:"multi", answer:[0,1]},
+{category:"ServiceNow", question:"What is the name of the view using which all the incidents could be viewed?", options:["None","List View","Filter View","Condition View"], type:"single", answer:1},
+{category:"ServiceNow", question:"Which field/fields of the Incident form in ServiceNow is Customer Visible?", options:["Resolution Notes","Description","Additional Comments","Work Notes"], type:"single", answer:2},
+{category:"ServiceNow", question:"What was the name of the software developed by the creator of ServiceNow before ServiceNow?", options:["SoftGlide","None","GlideSoft","Glide"], type:"single", answer:2},
+{category:"ServiceNow", question:"High Impact & High Urgency for an incident results in which priority?", options:["Priority 4","Priority 3","Priority 1","Priority 2"], type:"single", answer:2},
+{category:"ServiceNow", question:"Who developed & created ServiceNow?", options:["Fred L","Fred Luddy","Luddy Fred","Luddy F"], type:"single", answer:1},
+{category:"ServiceNow", question:"_____ is required to fulfill, complete Request, RITM, SCTask.", options:["None","Payment","Approval","Employee ID"], type:"single", answer:2},
+{category:"ServiceNow", question:"The flow of Service Request in ServiceNow is as", options:["Incident Request → Incident Number → Incident Task","None","Request → Requested Item → Task","Request Number → RITM → SCTask"], type:"single", answer:3},
+{category:"ServiceNow", question:"In Service Request, closing SCTask", options:["None","Automatically closes its associated RITM, Request","Automatically closes its Request","Automatically closes its associated RITM"], type:"single", answer:3},
+{category:"ServiceNow", question:"In an Incident form, if we don't want a few fields to be visible on the form, _____ option is used to hide them.", options:["Personalisation","Customisation","Development","Form Builder"], type:"single", answer:0},
+{category:"ServiceNow", question:"Incident Priority is based on", options:["Urgency, Category","Impact, Urgency","State, Impact","Channel, State"], type:"single", answer:1},
+{category:"ServiceNow", question:"Mandatory fields in an Incident are", options:["Caller, Short Description, Resolution Notes","Caller, Priority, Assignment Group","Caller, Category, Sub Category, Short Description","Caller, Sub Category, Priority, Short Description"], type:"single", answer:2},
+{category:"ServiceNow", question:"ServiceNow is a tool used for (Select 2 options)", options:["Escalation Management","Project Management","IT Service Management","Ticketing For IT Service Management"], type:"multi", answer:[2,3]},
+
+// ---------------- Microsoft Outlook & Email ----------------
+{category:"Microsoft Outlook and email", question:"To create a meeting in a different time zone other than the user's time zone, the option used is _____, when creating a meeting.", options:["Location","Make Recurring","Time","Time Zone"], type:"single", answer:3},
+{category:"Microsoft Outlook and email", question:"When an email is sent by mistake and the user wants to reverse the sending, the option used is _____.", options:["Email Recall","Recall Email","Message Recall","Recall This Message"], type:"single", answer:3},
+{category:"Microsoft Outlook and email", question:"A user uses _____ mailbox for personal use in an organisation which is also referred to as _____ mailbox.", options:["Personal, User","Shared / Functional, Shared","Personal, Shared","Shared / Functional, User"], type:"single", answer:0},
+{category:"Microsoft Outlook and email", question:"The alternate method to view emails if Microsoft Outlook Client is not available is by using _____.", options:["Microsoft365 Outlook","OWA - Outlook Web Access","Microsoft Outlook Classic","Microsoft Exchange Server"], type:"single", answer:1},
+{category:"Microsoft Outlook and email", question:"PST stands for _____ and is used to store _____ of a user, in a _____ in a _____ computer.", options:["Private Storage Table, Emails, Server File, Local","Personal Storage Table, Emails, Local File, Local","Private Storage Table, Emails, Server File, Server","Personal Storage Table, Emails, Local File, Server"], type:"single", answer:1},
+{category:"Microsoft Outlook and email", question:"Microsoft Email IT Infrastructure consists of _____ and _____.", options:["Microsoft Teams, Microsoft Exchange Server","Microsoft Email, Microsoft Teams","Microsoft Outlook Client, Microsoft Teams","Microsoft Outlook Client, Microsoft Exchange Server"], type:"single", answer:3},
+{category:"Microsoft Outlook and email", question:"To create a meeting which has to be conducted multiple times, the option used is _____, when creating a meeting.", options:["Create Repeated Meetings","Create Recurring Meetings","Make Repeated Meetings","Make Recurring"], type:"single", answer:3},
+{category:"Microsoft Outlook and email", question:"Microsoft Outlook Client is integrated with which other Microsoft Tool?", options:["Microsoft Edge","Microsoft Exchange Server","Microsoft Office","Microsoft Teams"], type:"single", answer:3},
+{category:"Microsoft Outlook and email", question:"_____ is the option used to send an email or invitation to multiple people at once or at the same time.", options:["Distribution List","Shared Mail List","Send To Multiple List","Group Mail List"], type:"single", answer:0},
+{category:"Microsoft Outlook and email", question:"An Outlook profile of a user could be created by using _____ option which is available in _____.", options:["Control Panel, Microsoft Exchange Server","Microsoft Outlook, Microsoft Exchange Server","Microsoft Outlook, Control Panel","Mail, Control Panel"], type:"single", answer:3},
+{category:"Microsoft Outlook and email", question:"The locations where a deleted email could be recovered from are _____ and _____.", options:["Sent Items folder, Recover Deleted Items From Server","Deleted Items folder, Recall Deleted Items From Server","Deleted Items folder, Recover Deleted Items From Server","Sent Items folder, Recall Deleted Items From Server"], type:"single", answer:2},
+{category:"Microsoft Outlook and email", question:"The detail which the Service Desk Analyst could use to confirm that Microsoft Outlook is connected to the network and the required server is by _____.", options:["Seeing the detail at the bottom right corner of Microsoft Outlook which should read as Connected To Microsoft Exchange","Seeing the detail at the bottom left corner of Microsoft Outlook which should read as Connected To Microsoft Exchange","Seeing the detail at the top left corner of Microsoft Outlook which should read as Connected To Microsoft Exchange","Seeing the detail at the top right corner of Microsoft Outlook which should read as Connected To Microsoft Exchange"], type:"single", answer:1},
+{category:"Microsoft Outlook and email", question:"The mailbox size of a user using a personal mailbox using Microsoft Email Infrastructure in our organisation is _____ GB.", options:["150","100","50","10"], type:"single", answer:1},
+{category:"Microsoft Outlook and email", question:"Microsoft Outlook is a _____ tool and Microsoft Teams is a _____ tool.", options:["Collaboration, Network","Messaging, Collaboration","Messaging, Network","Network, Messaging"], type:"single", answer:1},
+{category:"Microsoft Outlook and email", question:"The feature in Microsoft Outlook Client used to automatically organise emails based on required conditions is _____.", options:["Create Folders","Create Rules","Create OST","Create To Do List"], type:"single", answer:1},
+{category:"Microsoft Outlook and email", question:"The option which the user could use when working with Microsoft Outlook, by being connected to Microsoft Exchange Server but not wanting to send or receive emails is _____.", options:["Work Offline","Use Cached Exchange Mode","Work Online","Use Exchange Cache Mode"], type:"single", answer:0},
+{category:"Microsoft Outlook and email", question:"OST stands for _____ and stores _____ of a user in the _____ computer.", options:["Online Storage Table, Emails, Local","Online Storage Table, Emails, Server","Offline Storage Table, Emails, Local","Offline Storage Table, Emails, Server"], type:"single", answer:2},
+{category:"Microsoft Outlook and email", question:"The feature in Microsoft Outlook which has all the email IDs, details of users, groups, DLs, of an organisation is called as _____.", options:["Global Address List","Global List Directory","Global Directory List","Global Directory"], type:"single", answer:0},
+{category:"Microsoft Outlook and email", question:"The option which has to be enabled and selected, so that user could work using Microsoft Outlook when not connected to network is _____.", options:["Use Cached Exchange Mode","Use Exchange Cache Mode","Use Exchange Mode","Use Cached Mode"], type:"single", answer:0},
+{category:"Microsoft Outlook and email", question:"_____ mailbox is used by all the users of a team at the same time as per different types of access permissions given which could be _____, _____, _____ etc.", options:["Personal, Read Only, Don't Send As, No Control","Shared, Read Only, Don't Send As, No Control","Shared, Read Only, Send As, Full Control","Personal, Read Only, Send As, Full Control"], type:"single", answer:2}
+];
+
+const QUIZ_SIZE = 20;
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pickRandomQuestions() {
+  const picked = shuffle(QUESTION_BANK).slice(0, Math.min(QUIZ_SIZE, QUESTION_BANK.length));
+  const order = [];
+  picked.forEach(q => { if (!order.includes(q.category)) order.push(q.category); });
+  return picked.sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category));
+}
+
+let ACTIVE_QUESTIONS = pickRandomQuestions();
+
+const form = document.getElementById('quiz-form');
+const submitBtn = document.getElementById('submit-btn');
+const progressFill = document.getElementById('progress-fill');
+const answeredCountEl = document.getElementById('answered-count');
+const totalCountEl = document.getElementById('total-count');
+const resultsEl = document.getElementById('results');
+const scoreNumEl = document.getElementById('score-num');
+const scoreTotalEl = document.getElementById('score-total');
+const scorePercentEl = document.getElementById('score-percent');
+const reviewBtn = document.getElementById('review-btn');
+const retryBtn = document.getElementById('retry-btn');
+const submitRow = document.getElementById('submit-row');
+
+let userAnswers = ACTIVE_QUESTIONS.map(q => q.type === 'multi' ? [] : null);
+let submitted = false;
+
+totalCountEl.textContent = ACTIVE_QUESTIONS.length;
+
+function isAnswered(qi) {
+  const q = ACTIVE_QUESTIONS[qi];
+  return q.type === 'multi' ? userAnswers[qi].length > 0 : userAnswers[qi] !== null;
+}
+
+function render() {
+  form.innerHTML = '';
+  let lastCategory = null;
+
+  ACTIVE_QUESTIONS.forEach((q, qi) => {
+    if (q.category !== lastCategory) {
+      const sh = document.createElement('div');
+      sh.className = 'section-header';
+      sh.textContent = q.category;
+      form.appendChild(sh);
+      lastCategory = q.category;
+    }
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'card-' + qi;
+
+    const idx = document.createElement('div');
+    idx.className = 'q-index';
+    idx.innerHTML = 'Question ' + (qi + 1) + ' of ' + ACTIVE_QUESTIONS.length;
+    if (q.type === 'multi') {
+      const badge = document.createElement('span');
+      badge.className = 'multi-badge';
+      badge.textContent = 'Select ' + q.answer.length;
+      idx.appendChild(badge);
+    }
+    card.appendChild(idx);
+
+    const qText = document.createElement('p');
+    qText.className = 'q-text';
+    qText.textContent = q.question;
+    card.appendChild(qText);
+
+    const opts = document.createElement('div');
+    opts.className = 'options';
+
+    q.options.forEach((optText, oi) => {
+      const label = document.createElement('label');
+      label.className = 'option';
+      label.id = 'opt-' + qi + '-' + oi;
+
+      const input = document.createElement('input');
+      input.type = q.type === 'multi' ? 'checkbox' : 'radio';
+      input.name = 'q' + qi;
+      input.value = oi;
+      input.addEventListener('change', () => {
+        if (q.type === 'multi') {
+          const arr = userAnswers[qi];
+          const pos = arr.indexOf(oi);
+          if (input.checked && pos === -1) arr.push(oi);
+          if (!input.checked && pos !== -1) arr.splice(pos, 1);
+        } else {
+          userAnswers[qi] = oi;
+        }
+        updateSelectedStyles(qi);
+        updateProgress();
+      });
+
+      const span = document.createElement('span');
+      span.className = 'option-label';
+      span.textContent = optText;
+
+      label.appendChild(input);
+      label.appendChild(span);
+      opts.appendChild(label);
+    });
+
+    card.appendChild(opts);
+
+    const flag = document.createElement('div');
+    flag.className = 'unanswered-flag';
+    flag.textContent = q.type === 'multi' ? 'Please select ' + q.answer.length + ' answers.' : 'Please select an answer.';
+    card.appendChild(flag);
+
+    form.appendChild(card);
+  });
+  updateProgress();
+}
+
+function updateSelectedStyles(qi) {
+  const q = ACTIVE_QUESTIONS[qi];
+  q.options.forEach((_, oi) => {
+    const isSelected = q.type === 'multi' ? userAnswers[qi].includes(oi) : userAnswers[qi] === oi;
+    document.getElementById('opt-' + qi + '-' + oi).classList.toggle('selected', isSelected);
+  });
+  document.getElementById('card-' + qi).classList.remove('flag');
+}
+
+function updateProgress() {
+  const answered = ACTIVE_QUESTIONS.reduce((n, _, qi) => n + (isAnswered(qi) ? 1 : 0), 0);
+  answeredCountEl.textContent = answered;
+  progressFill.style.width = (ACTIVE_QUESTIONS.length ? (answered / ACTIVE_QUESTIONS.length) * 100 : 0) + '%';
+}
+
+function isCorrect(qi) {
+  const q = ACTIVE_QUESTIONS[qi];
+  if (q.type === 'multi') {
+    const given = [...userAnswers[qi]].sort();
+    const correct = [...q.answer].sort();
+    return given.length === correct.length && given.every((v, i) => v === correct[i]);
+  }
+  return userAnswers[qi] === q.answer;
+}
+
+function computeScore() {
+  let score = 0;
+  ACTIVE_QUESTIONS.forEach((q, qi) => { if (isCorrect(qi)) score++; });
+  return score;
+}
+
+function showReview() {
+  ACTIVE_QUESTIONS.forEach((q, qi) => {
+    const correctSet = q.type === 'multi' ? q.answer : [q.answer];
+    const givenSet = q.type === 'multi' ? userAnswers[qi] : [userAnswers[qi]];
+
+    q.options.forEach((_, oi) => {
+      const el = document.getElementById('opt-' + qi + '-' + oi);
+      el.classList.remove('selected');
+      const oldTag = el.querySelector('.tag');
+      if (oldTag) oldTag.remove();
+
+      const input = el.querySelector('input');
+      input.disabled = true;
+
+      if (correctSet.includes(oi)) {
+        el.classList.add('correct');
+        const tag = document.createElement('span');
+        tag.className = 'tag correct';
+        tag.textContent = 'Correct';
+        el.appendChild(tag);
+      } else if (givenSet.includes(oi)) {
+        el.classList.add('incorrect');
+        const tag = document.createElement('span');
+        tag.className = 'tag incorrect';
+        tag.textContent = 'Your answer';
+        el.appendChild(tag);
+      }
+    });
+  });
+}
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (submitted) return;
+
+  const unanswered = ACTIVE_QUESTIONS.map((_, qi) => isAnswered(qi) ? -1 : qi).filter(i => i !== -1);
+  if (unanswered.length > 0) {
+    unanswered.forEach(qi => document.getElementById('card-' + qi).classList.add('flag'));
+    document.getElementById('card-' + unanswered[0]).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  submitted = true;
+  const score = computeScore();
+  scoreNumEl.textContent = score;
+  scoreTotalEl.textContent = ACTIVE_QUESTIONS.length;
+  const pct = Math.round((score / ACTIVE_QUESTIONS.length) * 100);
+  scorePercentEl.textContent = pct + '% correct';
+
+  showReview();
+  resultsEl.style.display = 'block';
+  resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  submitRow.classList.add('hidden');
+});
+
+retryBtn.addEventListener('click', () => {
+  submitted = false;
+  ACTIVE_QUESTIONS = pickRandomQuestions();
+  userAnswers = ACTIVE_QUESTIONS.map(q => q.type === 'multi' ? [] : null);
+  resultsEl.style.display = 'none';
+  submitRow.classList.remove('hidden');
+  totalCountEl.textContent = ACTIVE_QUESTIONS.length;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+reviewBtn.addEventListener('click', () => {
+  document.getElementById('card-0').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+render();
+</script>
+</body>
+</html>
